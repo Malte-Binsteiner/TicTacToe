@@ -1,0 +1,33 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: ttt_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  server:
+    build: ./server
+    container_name: ttt_server
+    environment:
+      - PORT=4000
+      - DB_URL=mongodb://mongo:27017/tictactoe
+    depends_on:
+      - mongo
+    ports:
+      - "4000:4000"
+
+  client:
+    build: ./client
+    container_name: ttt_client
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+    depends_on:
+      - server
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo_data:

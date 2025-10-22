@@ -1,0 +1,20 @@
+# Global ignores
+.git
+.gitignore
+README.md
+LICENSE
+*.log
+
+# Node modules and caches
+node_modules
+client/node_modules
+server/node_modules
+npm-debug.log*
+pnpm-lock.yaml
+yarn.lock
+
+# Docker files not needed in build context
+Dockerfile
+docker-compose.yml
+*.md
+
